@@ -1,0 +1,149 @@
+# Duplo cannon: plan
+
+A toy cannon on a 1x1 Duplo-compatible base, for a five-year-old who builds Duplo
+frigates. Three printed parts: a base, a cannon, and a bar that is glued through both.
+
+The work is three sessions, run one after another. Each reads this file and does only
+its own section.
+
+| # | Session | Delivers | Starts when |
+| - | ------- | -------- | ----------- |
+| 1 | Shared viewer | `bd/viewer`, with `philly` using it | the plan is committed |
+| 2 | Test fits | `bd/duplo_cannon` set up, test pieces to print | 1 is merged |
+| 3 | The cannon | base, cannon, bar, assembly | 2 is merged **and** the test prints are measured |
+
+## Running the sessions
+
+The planning session coordinates and writes no model code. The integration branch is
+`wow/duplo-cannon-design-94ba4b`.
+
+For each session, the coordinator:
+
+1. Starts it fresh, in its own worktree cut from the integration branch, with a brief
+   that names its section here and says to leave the others alone.
+2. When it reports back, reads the diff and reruns its "done when" checks.
+3. Shows Will the result, and merges into the integration branch on his OK.
+4. Records anything the next session needs under "Results", and commits that.
+5. Starts the next one from the updated branch.
+
+Each session commits to its own branch, and does not push, open a PR or merge.
+Corrections go back to the session that did the work, not to a new one. A question that
+changes this plan comes back to the coordinator.
+
+Between 2 and 3 there is a wait for real printing. Will prints the test pieces and
+reports which fit; if none do, session 2 makes another set.
+
+## Session 1: shared viewer
+
+Move `watch.py`, `preview.py` and `export.py` out of `philly` into `bd/viewer`, a small
+package that any project here can depend on.
+
+- `bd/viewer/pyproject.toml` and `bd/viewer/viewer/{watch,preview,export}.py`. It owns
+  the dependencies the tools need: build123d, ocp-vscode, watchfiles, numpy.
+- Projects add it as an editable path dependency (`[tool.uv.sources]`), keep their own
+  venv and lockfile, and run `python -m viewer.watch` and so on from their justfile.
+- What is specific to the boat stays in `philly`: the parts list, the `philadelphia`
+  file prefix and the default model go in a `[tool.viewer]` table in its
+  `pyproject.toml`. The preview's camera views get neutral names and captions; their
+  angles stay as they are.
+- `steepest_overhang` moves from `philly/tests/conftest.py` into the package, since both
+  projects test with it. So do the `lib3mf` stub and the export tests that need no boat.
+- Update `philly`'s imports, justfile and docs. Its `just` commands stay the same.
+- A short `bd/viewer/README.md`: what it does, and how to add it to a new project.
+
+Watch for: `watch.py` drops modules found under the watched project's directory, so the
+viewer has to stay outside it and stay loaded.
+
+Done when:
+
+- `philly`'s tests and `just check` pass, and so do the viewer's own.
+- `just build` in `philly` gives the same sizes, volumes and vertex and triangle counts
+  for every part as it did before the move. Record them first.
+- `just preview` works, and `just watch` repaints after a save to a model file and after
+  a save to a module it imports.
+- No copy of the three scripts is left in `philly`.
+
+## Session 2: test fits
+
+Set up `bd/duplo_cannon` (`pyproject.toml`, justfile, tests, short README) on the shared
+viewer, then make two small prints that settle the fits.
+
+- `brick.py`: the 1x1 socket and its dimensions, written so session 3 uses it unchanged.
+- `fit_test.py`:
+  - **Sockets.** Five separate 1x1 pieces with rib openings of 9.2, 9.3, 9.4, 9.5 and
+    9.6mm, marked with one to five notches. Separate, because a joined strip would grip
+    several studs at once. Walls, ribs and vault match the real base, so they flex alike.
+  - **Bar.** One 3mm bar, and a block with diamond holes of 3.10, 3.15 and 3.20mm.
+- README: how to print them, what to try, and what to report back.
+
+Done when: both export as clean 3MFs, print without supports, and the tests check the
+rib openings, the bar holes and the overhangs.
+
+**Will then prints them** in the filament and with the settings meant for the real part,
+and tries the sockets on several real bricks. A good socket goes on with a child's push,
+holds upside down, and comes off without tools. The bar should slide through by hand.
+
+## Session 3: the cannon
+
+Build the real parts with the two measured numbers from "Results".
+
+- `base.py`, `gun.py`, `trunnion.py`, `assembly.py`. The gun gets its own copy of the
+  `philly` profile, so changing one never alters the other.
+- README: printing, and assembly: seat the cannon, slide the bar in, glue.
+- Delete this file once the README covers what matters in it.
+
+Done when: all three parts export as clean 3MFs and the tests check that the assembly is
+at most 28.8mm tall, no parts overlap, the cannon lowers in from above, nothing needs
+supports, and the stud has room.
+
+## Dimensions
+
+From a mock-up that came to 23.8 x 15.8 x 28.7mm with no overlaps. Millimetres. The
+origin is the centre of the block's underside, with the muzzle towards +x.
+
+| Block | |
+| --- | --- |
+| Outside | 15.8 square, 19.2 tall, no pips |
+| Socket | 12.6 square, 5.5 deep, then a 45 degree vault |
+| Ribs | four, one mid-wall each, 1.2 wide |
+| Opening between ribs | 9.4, to be confirmed by session 2 |
+| Bottom edges | chamfered inside and out |
+
+| Base, above the block | |
+| --- | --- |
+| Cheeks | 2.6 thick, 10.6 apart, x from -2.2 to 6.2, tops at 27.1 |
+| Bar axis | x = 2.0, height 22.9 |
+| Bar holes | 3.15 diamond, to be confirmed by session 2 |
+| Cradle | tapered to the gun with 0.2 clearance, about 2 deep |
+
+| Cannon | |
+| --- | --- |
+| Overall | 23.4 long, 11.7 across the base ring, muzzle face at x = 15.9 |
+| Muzzle face to end of barrel | 20.25 |
+| Bore | 4.5 diameter, 8.55 deep, ending in a point |
+| In calibres | swell 2.05, neck 1.8, breech 2.45, base ring 0.09 proud |
+| Rings | at 0.20 and 0.45 of the length, 0.09 and 0.08 calibres proud |
+| Behind the base ring | base of the breech 0.2, cascabel 0.8 wide and 0.1 long plus its dome, in calibres |
+| Prints | muzzle down |
+
+| Bar | |
+| --- | --- |
+| Size | 3.0 square, 15.6 long, long edges relieved 0.25 |
+| Prints | flat |
+
+## Duplo sources
+
+- Studs are 9.38 to 9.40 across and about 4.5 tall:
+  [DobloFactory](https://github.com/dmtaub/DobloFactory) (9.38, measured) and
+  [LEGO.scad](https://github.com/cfinke/LEGO.scad) (9.40). Doubling Lego gives 9.6 and
+  3.6, which is wrong on both.
+- A 1x1 has no centre tube, so the ribs do all the gripping. LEGO.scad's users have had
+  to rescale its ribs for their own printers, hence session 2.
+- Starting point for the brick:
+  [build123d's Lego example](https://github.com/build123d/build123d/blob/72cecc0f/examples/lego.py).
+
+## Results
+
+- Socket opening that fits: _waiting on session 2's prints_
+- Bar hole that fits: _waiting on session 2's prints_
+- Filament and settings used: _waiting on session 2's prints_
