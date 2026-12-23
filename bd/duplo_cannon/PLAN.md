@@ -144,6 +144,19 @@ origin is the centre of the block's underside, with the muzzle towards +x.
 
 ## Results
 
+Session 1 is merged. For the sessions after it:
+
+- Set the project up from "Adding it to a project" in `bd/viewer/README.md`, and run
+  `uv sync` first, since a new worktree has no venv.
+- Everything is on build123d 0.15 and ocp-vscode 4.4, and the viewer caps build123d
+  below 0.16. Use `insert()` and `joint.attach()`; `add()` and `connect_to()` are
+  deprecated and fail `just check`.
+- `steepest_overhang` is in `viewer.testing`, `write_3mf` in `viewer.export`, and
+  `preview_mode` in `viewer.preview`.
+- Do not name a module after the package that holds it: `just watch` cannot load it.
+
+Fits:
+
 - Socket opening that fits: _waiting on session 2's prints_
 - Bar hole that fits: _waiting on session 2's prints_
 - Filament and settings used: _waiting on session 2's prints_
