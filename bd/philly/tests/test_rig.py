@@ -12,9 +12,9 @@ import numpy as np
 import pytest
 from build123d import Vector
 from conftest import DECKS, STATIONS
+from viewer.export import write_3mf
 
 import rig as rigging
-from export import write_3mf
 from hull import Deck, HullSpec, build
 from rig import (
     TOLERANCE,

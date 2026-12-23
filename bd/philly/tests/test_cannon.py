@@ -10,7 +10,7 @@ import math
 
 import pytest
 from build123d import Vector
-from conftest import steepest_overhang
+from viewer.testing import steepest_overhang
 
 from cannon.cannon import CannonSpec, Ring, cannon, trunnion_height
 from cannon.trunnion import diamond

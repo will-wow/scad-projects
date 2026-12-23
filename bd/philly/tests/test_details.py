@@ -17,9 +17,10 @@ from build123d import Vector
 # Before main is imported, whose HULL reads this.
 os.environ.setdefault("PREVIEW", "1")
 
+from viewer.export import write_3mf  # noqa: E402
+
 import details  # noqa: E402
 from awning import frame  # noqa: E402
-from export import write_3mf  # noqa: E402
 from hull import Bench, Knee, Scaled, build, open_stretches  # noqa: E402
 from main import AWNING, HULL, RIG  # noqa: E402
 

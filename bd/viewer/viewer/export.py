@@ -4,10 +4,10 @@
 millimetres instead of guessing, and it stores the mesh as indexed vertices
 rather than a list of loose triangles.
 
-    just build
+    uv run python -m viewer.export [--model module:callable=label]
 
 build123d has no 3MF writer, but lib3mf -- the 3MF Consortium's own library --
-comes along with ocp_vscode, so the mesh goes straight from the tessellation
+comes along with build123d, so the mesh goes straight from the tessellation
 into that.
 """
 
@@ -24,24 +24,8 @@ from build123d import Part, export_step, export_stl
 from OCP.BRepMesh import BRepMesh_IncrementalMesh  # ty: ignore[unresolved-import]
 from OCP.BRepTools import BRepTools  # ty: ignore[unresolved-import]
 
-from preview import load_model
-
-# The parts a print needs, as module:callable=label. They are separate files
-# rather than one: each wants its own orientation on the bed, and the hull's
-# watertightness settings -- three walls, six bottom layers -- are wrong for a
-# 0.6mm sail.
-PARTS = (
-    "main:model=hull",
-    "main:mast=mast",
-    "main:sails=sails",
-    "main:awning=awning",
-    "main:canvas=awning-canvas",
-    "cannon.cannon:model=gun",
-    "cannon.carriage:model=carriage",
-    "cannon.cannon:nine_pounder=gun-9",
-    "main:broadside_carriage=carriage-9",
-    "cannon.trunnion:model=trunnion",
-)
+from viewer.config import load_config
+from viewer.preview import load_model
 
 # Tessellation tolerance in millimetres of the finished model. Finer than a
 # printer's nozzle, so the mesh is not what limits the print.
@@ -82,11 +66,11 @@ def triangulate(part: Part, tolerance: float = MESH_TOLERANCE):
     """Tessellate `part` to `tolerance` millimetres, as vertices and triangles.
 
     build123d's own `tessellate` meshes with the tolerance *relative* to each
-    edge's size, so 0.05 on a 300mm hull is nowhere near 0.05mm. Relative
-    meshing also left holes in the deck: it dropped whole strips between the
-    plank seams wherever a fitting stood across them. Meshing first with the
-    tolerance absolute makes it mean millimetres, and closes the holes;
-    `tessellate` then uses the mesh already there.
+    edge's size, so 0.05 on a 300mm part is nowhere near 0.05mm. Relative
+    meshing can also leave holes, dropping narrow strips of a face with a
+    complicated outline. Meshing first with the tolerance absolute makes it mean
+    millimetres, and closes the holes; `tessellate` then uses the mesh already
+    there.
     """
     BRepTools.Clean_s(part.wrapped)
     BRepMesh_IncrementalMesh(part.wrapped, tolerance, False, ANGULAR_TOLERANCE, True)
@@ -128,23 +112,29 @@ def write_3mf(part: Part, path: Path, *, tolerance: float = MESH_TOLERANCE) -> t
 
 
 def main() -> int:
+    config = load_config()
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "--model",
         action="append",
         metavar="MODULE:CALLABLE[=LABEL]",
-        help=f"a part to build; repeatable. Default: {' '.join(PARTS)}",
+        help=f"a part to build; repeatable. Default: {' '.join(config.parts)}",
     )
     parser.add_argument(
         "--out", type=Path, default=Path("dist"), help="output directory (default: dist/)"
     )
-    parser.add_argument("--name", default="philadelphia", help="base filename")
+    parser.add_argument(
+        "--name", default=config.name, help=f"base filename (default: {config.name})"
+    )
     parser.add_argument("--stl", action="store_true", help="also write an STL")
     parser.add_argument("--step", action="store_true", help="also write a STEP")
     args = parser.parse_args()
+    targets = args.model or config.parts
+    if not targets:
+        parser.error("nothing to export: pass --model, or set `parts` in [tool.viewer]")
 
     args.out.mkdir(parents=True, exist_ok=True)
-    for target in args.model or PARTS:
+    for target in targets:
         source, _, label = target.partition("=")
         label = label or source.rpartition(":")[2]
         part = load_model(source)

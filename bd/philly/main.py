@@ -11,6 +11,7 @@ from dataclasses import replace
 
 from build123d import Part, Pos
 from ocp_vscode import show_object
+from viewer.preview import preview_mode
 
 import awning as awnings
 import details as joinery
@@ -20,7 +21,6 @@ import rig as rigging
 from cannon.cannon import NINE_POUNDER
 from cannon.carriage import CarriageSpec, carriage
 from hull import Bench, Bottom, Bulge, Deck, HullSpec, Knee, Seams, Well, build
-from preview import preview_mode
 
 HULL = HullSpec(
     length=300.0,  # printed length, mm (source data is the real 16.4m boat)

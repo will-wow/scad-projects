@@ -17,7 +17,7 @@ from dataclasses import replace
 import numpy as np
 import pytest
 from build123d import Box, Pos, Vector
-from conftest import steepest_overhang
+from viewer.testing import steepest_overhang
 
 from cannon.assembly import assembly
 from cannon.cannon import NINE_POUNDER, CannonSpec, base_ring_radius, cannon

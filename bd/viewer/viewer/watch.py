@@ -7,9 +7,9 @@ changes, pushing the result straight to an already-running OCP CAD Viewer. That
 puts the save -> repaint cycle at roughly the cost of the geometry itself.
 
 Usage:
-    uv run watch.py [model.py ...] [--port 3939]
+    uv run python -m viewer.watch [model.py ...] [--port 3939]
 
-Start the viewer first (`just viewer`, or the VS Code OCP CAD Viewer panel).
+Start the viewer first (`python -m ocp_vscode`, or the VS Code OCP CAD Viewer panel).
 The watched file is executed exactly as `python <file>` would execute it --
 `__name__` is "__main__", so its own `if __name__ == "__main__":` block runs and
 calls `show`/`show_all`/`show_object` itself. No special API in the model file.
@@ -58,7 +58,7 @@ def drop_bytecode_caches(roots: set[Path]) -> None:
     back the previous bytecode and the viewer shows the old geometry.
 
     Writing no new caches makes every reload compile from source; clearing the
-    ones already on disk covers those a plain `just run` left behind.
+    ones already on disk covers those a plain `python main.py` left behind.
     """
     sys.dont_write_bytecode = True
     for root in roots:
@@ -74,7 +74,7 @@ def forget_local_modules(prefixes: tuple[str, ...]) -> None:
     Without this, a model split across files goes stale: editing `hull.py`
     changes nothing, because `import hull` hands back the copy cached on first
     import. Only first-party modules under the watched roots are dropped, so
-    build123d and the rest of site-packages stay loaded.
+    build123d, this package and the rest of site-packages stay loaded.
 
     This runs on every reload against the whole module table (~3000 entries once
     build123d is in), so it matches on strings. Building a Path and calling
@@ -82,8 +82,6 @@ def forget_local_modules(prefixes: tuple[str, ...]) -> None:
     is meant to be getting out of the way of -- against ~1ms for this.
     """
     for name, module in list(sys.modules.items()):
-        if name == "__main__":
-            continue  # that's this watcher, which lives under a watched root
         origin = getattr(module, "__file__", None)
         if not origin or not origin.startswith(prefixes):
             continue
@@ -210,7 +208,6 @@ def main() -> int:
 
     run_all(files, prefixes)
 
-    this_file = Path(__file__).resolve()
     # step/debounce keep the save -> repaint latency low (~16ms of notification
     # overhead, measured) while still coalescing the several events an editor
     # emits for one save into a single batch. watchfiles' default filter already
@@ -219,10 +216,7 @@ def main() -> int:
         touched = {Path(path).resolve() for _, path in changes}
         # Any .py under the watched roots re-runs the targets, not just the
         # targets themselves: a model split across files is still one model.
-        if not any(
-            p.suffix == ".py" and p != this_file and any(p.is_relative_to(r) for r in roots)
-            for p in touched
-        ):
+        if not any(p.suffix == ".py" and any(p.is_relative_to(r) for r in roots) for p in touched):
             continue
         run_all(list(targets.values()), prefixes)
 
