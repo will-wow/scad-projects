@@ -1,4 +1,4 @@
-"""What `export.py` uses of lib3mf.
+"""What `viewer/export.py` uses of lib3mf.
 
 The real binding (`lib3mf/Lib3MF.py`) is 14,000 lines of generated ctypes
 wrappers with no annotations, so a type checker learns nothing from it and ty

@@ -285,10 +285,10 @@ The boat gets period words. The machine does not.
 
 `as_part`, `on_the_bed`, `_loft`, `DEBRIS_FRACTION`, `MESH_TOLERANCE`,
 `TOLERANCE`, `STEM_LIFT`, `STEM_OVERLAP`, `SOCKET_DEPTH`, the chamfers, and all
-of `preview.py`, `export.py` and `watch.py` describe solid modelling and 3D
-printing. They are named for what they are. Keeping that line visible is
-deliberate: when a name is modern you can tell at a glance that it is a print
-concern and not something a shipwright would recognise.
+of the shared `viewer` package describe solid modelling and 3D printing. They
+are named for what they are. Keeping that line visible is deliberate: when a
+name is modern you can tell at a glance that it is a print concern and not
+something a shipwright would recognise.
 
 `Scaled` is the same case. A shipwright interrogating his draught for offsets had
 a **table of offsets** — but that is a 19th-century convention, and in 1776 he had

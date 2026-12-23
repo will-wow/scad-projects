@@ -11,7 +11,7 @@ import math
 
 import pytest
 from build123d import Plane, Pos, Vector, section
-from conftest import steepest_overhang
+from viewer.testing import steepest_overhang
 
 from cannon.cannon import NINE_POUNDER
 from cannon.carriage import CarriageSpec, carriage

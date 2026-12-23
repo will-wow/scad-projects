@@ -22,7 +22,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 
-from build123d import Align, Box, BuildPart, Location, Locations, Part, add
+from build123d import Align, Box, BuildPart, Location, Locations, Part, insert
 from ocp_vscode import show_object
 
 from cannon.cannon import NINE_POUNDER
@@ -59,7 +59,7 @@ def proof(spec: ProofSpec) -> Part:
                 spec.deck,
                 align=(Align.CENTER, Align.CENTER, Align.MAX),
             )
-        add(rail)
+        insert(rail)
 
     assert piece.part is not None
     return piece.part.moved(Location((0, 0, spec.deck)))

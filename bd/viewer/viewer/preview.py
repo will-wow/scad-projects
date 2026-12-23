@@ -1,9 +1,9 @@
-"""Render the hull to SVG without a GPU, a browser, or a display.
+"""Render a model to SVG without a GPU, a browser, or a display.
 
-`just viewer` needs a browser to draw into, which a headless container doesn't
-have -- so in a remote session there is no way to look at the model, only to
-print numbers about it. A hull can be watertight, correctly scaled and still
-the wrong shape, and several bugs here were only obvious on sight.
+The OCP CAD Viewer needs a browser to draw into, which a headless container
+doesn't have -- so in a remote session there is no way to look at the model,
+only to print numbers about it. A part can be watertight, correctly scaled and
+still the wrong shape.
 
 So this projects the tessellated mesh, sorts the triangles back to front and
 flat-shades them: a painter's-algorithm renderer in about a hundred lines. It
@@ -12,7 +12,7 @@ Chromium is lying around (Playwright's, or the system's). The captions survive
 into the SVG but a headless Chromium may drop text from the PNG, so the caption
 is printed too.
 
-    just preview
+    uv run python -m viewer.preview [--model module:callable]
 """
 
 from __future__ import annotations
@@ -29,14 +29,12 @@ from pathlib import Path
 import numpy as np
 from build123d import Part
 
+from viewer.config import load_config
+
 # Set before the model is imported, so module-level choices can read it. The
 # model is imported inside main() for that reason, and so that a model module
-# is free to `from preview import preview_mode` without an import cycle.
+# is free to `from viewer.preview import preview_mode` without an import cycle.
 PREVIEW_ENV = "PREVIEW"
-
-# What to render, as module:callable. The callable takes no arguments and
-# returns a Part. Override with --model to reuse this script elsewhere.
-DEFAULT_MODEL = "main:model"
 
 # Tessellation tolerance in final millimetres: finer than the eye at this size.
 MESH_TOLERANCE = 0.08
@@ -64,17 +62,16 @@ class View:
     label: str
 
 
-# Azimuth 270 puts +X (bow to stern) along the screen's X axis in every view,
-# so the three line up with each other.
+# Azimuth 270 puts +X along the screen's X axis, so the plan and the side line up
+# with each other.
 VIEWS = (
-    # High enough to look into the hull: at a low angle the decks hide the
-    # open waist, and an interior you cannot see is one you cannot check.
-    View("hull", 322.0, 48.0, 1100, 460, "three-quarter"),
-    View("hull_plan", 270.0, 88.0, 1100, 340, "plan - bow at left"),
-    View("hull_side", 270.0, 0.0, 1100, 280, "profile - sheer and flat bottom"),
-    # Looking down the length, which is the only view that shows the shape of
-    # the sections themselves -- how far the sides flare and how they bow.
-    View("hull_bow", 0.0, 6.0, 700, 420, "bow on - section shape"),
+    # High enough to look into an open part: an interior you cannot see is one
+    # you cannot check.
+    View("three_quarter", 322.0, 48.0, 1100, 460, "three-quarter"),
+    View("plan", 270.0, 88.0, 1100, 340, "plan - +x at right"),
+    View("side", 270.0, 0.0, 1100, 280, "side - +x at right"),
+    # Looking down the length, which shows the shape of the cross-sections.
+    View("end", 0.0, 6.0, 700, 420, "end - seen from +x"),
 )
 
 LIGHT = np.array([0.4, -0.5, 0.75])
@@ -102,12 +99,10 @@ def mesh(part: Part) -> tuple[np.ndarray, np.ndarray]:
 def fit(view: View, geometry: tuple[np.ndarray, np.ndarray]) -> View:
     """Grow a view's canvas if the model is taller than it was drawn for.
 
-    The canvas sizes suit a hull: long, low, and wider than it is tall. Stand a
-    200mm mast in it and fitting the whole thing into a 280px-high strip shrinks
-    the boat to a smudge. Growing the canvas instead keeps the scale sensible.
-
-    Views the model already fits are returned untouched, so the hull's own
-    renders are unchanged.
+    The canvas sizes suit a long, low model. Fitting a tall one into a
+    280px-high strip would shrink it to a smudge; growing the canvas instead
+    keeps the scale sensible. Views the model already fits are returned
+    untouched.
     """
     points, _ = geometry
     right, up, _ = _camera(view.azimuth, view.elevation)
@@ -136,13 +131,11 @@ def render(
     )
     lengths = np.linalg.norm(normals, axis=1, keepdims=True)
     normals /= np.where(lengths == 0, 1.0, lengths)
-    # Absolute value so inside faces -- the hull is open, you see into it -- are
-    # lit rather than black.
+    # Absolute value so the inside faces of an open part are lit rather than black.
     lit = np.abs(normals @ (LIGHT / np.linalg.norm(LIGHT))) * 0.75 + 0.25
 
-    # Depth cue. Without it a recessed floor and the deck above it shade
-    # identically -- both face up -- and an open span is invisible against the
-    # decks either side, which is the one thing this render exists to show.
+    # Depth cue. Without it a recessed floor and the surface above it shade
+    # identically -- both face up -- and the recess is invisible.
     depth = points[faces].mean(axis=1) @ forward
     near = (depth - depth.min()) / max(float(depth.max() - depth.min()), 1e-9)
     shade = lit * (0.55 + 0.45 * near)
@@ -161,7 +154,7 @@ def render(
     ]
     # Farthest first: `forward` points from the model toward the camera, so a
     # larger dot product is nearer. Reversing this paints far over near, which
-    # renders the hull inside-out -- convincingly enough that it went unnoticed.
+    # renders the model inside-out, and convincingly.
     for i in np.argsort(depth):
         pixels = corners[i] * scale * flip + offset
         coords = " ".join(f"{x:.1f},{y:.1f}" for x, y in pixels)
@@ -250,11 +243,12 @@ def load_model(target: str):
 
 
 def main() -> int:
+    config = load_config()
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "--model",
-        default=DEFAULT_MODEL,
-        help=f"module:callable to render (default: {DEFAULT_MODEL})",
+        default=config.model,
+        help=f"module:callable to render, returning a Part (default: {config.model})",
     )
     parser.add_argument(
         "--out", type=Path, default=Path("preview"), help="output directory (default: preview/)"
@@ -265,6 +259,8 @@ def main() -> int:
         help="render at full detail: don't set PREVIEW for the model",
     )
     args = parser.parse_args()
+    if not args.model:
+        parser.error("nothing to render: pass --model, or set `model` in [tool.viewer]")
 
     if not args.full:
         os.environ[PREVIEW_ENV] = "1"
