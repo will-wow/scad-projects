@@ -27,7 +27,7 @@ In one terminal, start the viewer:
 just viewer
 ```
 
-That runs the standalone [OCP CAD Viewer](https://github.com/bernhard-42/vscode-ocp-cad-viewer)
+That runs the standalone [OCP CAD Viewer](https://github.com/bernhard-42/ocp_viewer)
 at <http://127.0.0.1:3939> — open it in a browser. If you'd rather work inside
 VS Code, install the `bernhard-42.vscode-ocp-cad-viewer` extension and open its
 **OCP CAD Viewer** panel instead; skip `just viewer` in that case.

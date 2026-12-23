@@ -19,10 +19,8 @@ from pathlib import Path
 import lib3mf
 import numpy as np
 from build123d import Part, export_step, export_stl
-
-# OCP is compiled and ships no stubs, so a type checker cannot see into it.
-from OCP.BRepMesh import BRepMesh_IncrementalMesh  # ty: ignore[unresolved-import]
-from OCP.BRepTools import BRepTools  # ty: ignore[unresolved-import]
+from nanocct.BRepMesh import BRepMesh_IncrementalMesh
+from nanocct.BRepTools import BRepTools
 
 from viewer.config import load_config
 from viewer.preview import load_model

@@ -55,7 +55,7 @@ Then the recipes in its justfile:
 
 ```just
 viewer port="3939":
-    uv run python -m ocp_vscode --port {{ port }}
+    uv run python -m ocp_viewer --port {{ port }}
 
 watch +files="main.py":
     PREVIEW=1 uv run python -m viewer.watch {{ files }}

@@ -9,7 +9,7 @@ puts the save -> repaint cycle at roughly the cost of the geometry itself.
 Usage:
     uv run python -m viewer.watch [model.py ...] [--port 3939]
 
-Start the viewer first (`python -m ocp_vscode`, or the VS Code OCP CAD Viewer panel).
+Start the viewer first (`python -m ocp_viewer`, or the VS Code OCP CAD Viewer panel).
 The watched file is executed exactly as `python <file>` would execute it --
 `__name__` is "__main__", so its own `if __name__ == "__main__":` block runs and
 calls `show`/`show_all`/`show_object` itself. No special API in the model file.

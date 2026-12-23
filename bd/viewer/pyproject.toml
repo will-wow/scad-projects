@@ -5,11 +5,12 @@ description = "Live viewer, headless preview and 3MF export for build123d projec
 readme = "README.md"
 requires-python = ">=3.14"
 dependencies = [
-    # Capped because later releases move to other OCCT bindings, and export.py
-    # imports this one directly.
-    "build123d>=0.11.1,<0.12",
+    # Capped because export.py imports build123d's OCCT binding directly, and a
+    # minor release can change it.
+    "build123d>=0.15,<0.16",
     "numpy",
-    "ocp-vscode>=4.0.1,<4.1",
+    "ocp-viewer>=1.4,<2",
+    "ocp-vscode>=4.4,<5",
     "watchfiles>=1.2.0",
 ]
 

@@ -12,7 +12,7 @@ sync:
 # Not needed if you use the OCP CAD Viewer panel inside VS Code instead.
 [doc("Start the OCP CAD Viewer in the browser (http://127.0.0.1:3939)")]
 viewer port="3939":
-    uv run python -m ocp_vscode --port {{ port }}
+    uv run python -m ocp_viewer --port {{ port }}
 
 # Keeps build123d imported between reloads, so a save repaints in ~0.2s
 # instead of paying the ~16s cold import every time. Start `just viewer` first.

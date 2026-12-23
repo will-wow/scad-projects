@@ -66,7 +66,7 @@ def assembly(spec: CarriageSpec | None = None, elevation: float | None = None) -
         gun,
         Plane(origin=(0, 0, trunnion_height(spec.gun)), x_dir=(-1, 0, 0), z_dir=(0, 1, 0)).location,
     )
-    truck.joints["elevation"].connect_to(gun.joints["trunnions"], angle=elevation)
+    truck.joints["elevation"].attach(gun.joints["trunnions"], angle=elevation)
 
     # The bar is keyed to the gun, so it is placed in the gun's own frame: lying
     # along the gun's y, stood on a corner to fill the gun's diamond. It prints
