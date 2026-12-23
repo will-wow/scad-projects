@@ -435,25 +435,27 @@ produces a completely solid hull that looks fine until you weigh it.
 ## Part 8: the surrounding tooling
 
 Not part of the model, but most of what makes it pleasant to work on. All
-driven by [`justfile`](justfile).
+driven by [`justfile`](justfile). The last three live in [`viewer`](../viewer), a
+package shared with the other build123d projects; `[tool.viewer]` in
+[`pyproject.toml`](pyproject.toml) tells it which parts this boat has.
 
 - **[`assembly.py`](assembly.py)** — what `just watch` opens by default: the
   boat with its rig standing in it. See Part 10.
-- **[`watch.py`](watch.py)** — `just watch`. Keeps build123d imported between
-  reloads, so a save repaints in ~0.2s instead of paying a ~16s cold import
-  each time. It watches _directories_, not files (atomic saves replace inodes,
-  so a file watch goes deaf after one save), and sets
-  `sys.dont_write_bytecode = True` because `.pyc` files are validated by
+- **[`viewer.watch`](../viewer/viewer/watch.py)** — `just watch`. Keeps
+  build123d imported between reloads, so a save repaints in ~0.2s instead of
+  paying a ~16s cold import each time. It watches _directories_, not files
+  (atomic saves replace inodes, so a file watch goes deaf after one save), and
+  sets `sys.dont_write_bytecode = True` because `.pyc` files are validated by
   whole-second mtime plus size — edit a file twice in one second without
   changing its length and you'll silently run stale code.
-- **[`preview.py`](preview.py)** — `just preview`. A headless renderer that
-  tessellates the part and paints it into an SVG, for sessions with no browser.
-  It's model-agnostic: `--model module:callable`.
-- **[`export.py`](export.py)** — `just build`. Writes 3MF via `lib3mf`, which
-  records the unit so the slicer doesn't guess. It welds the tessellation
-  first: OCCT meshes each face independently, so a shared edge arrives as two
-  sets of vertices and the result reads as non-manifold. It refuses to write a
-  mesh that's still non-manifold after welding.
+- **[`viewer.preview`](../viewer/viewer/preview.py)** — `just preview`. A
+  headless renderer that tessellates the part and paints it into an SVG, for
+  sessions with no browser. It's model-agnostic: `--model module:callable`.
+- **[`viewer.export`](../viewer/viewer/export.py)** — `just build`. Writes 3MF
+  via `lib3mf`, which records the unit so the slicer doesn't guess. It welds the
+  tessellation first: OCCT meshes each face independently, so a shared edge
+  arrives as two sets of vertices and the result reads as non-manifold. It
+  refuses to write a mesh that's still non-manifold after welding.
 
 One pattern worth reusing: both `watch` and `preview` set a `PREVIEW`
 environment variable, which the model reads:
@@ -1556,12 +1558,12 @@ the next such sliver fails the suite rather than the slicer.
 
 That was not the whole story. With the aft boss clear of every seam, the export
 still dropped a strip of quarterdeck. The fault was the mesher's settings:
-build123d's `tessellate` treats its tolerance as _relative_ to each edge's
-size, and meshed that way, the quarterdeck's comb-shaped top face lost a strip.
-[`export.triangulate`](export.py) meshes first with the tolerance absolute,
-which is also the only way `MESH_TOLERANCE` actually means 0.05mm. Both fixes
-are needed: with the clearance off, a neck 0.01mm wide will not mesh at any
-setting.
+build123d's `tessellate` treats its tolerance as _relative_ to each edge's size,
+and meshed that way, the quarterdeck's comb-shaped top face lost a strip.
+[`viewer.export.triangulate`](../viewer/viewer/export.py) meshes first with the
+tolerance absolute, which is also the only way `MESH_TOLERANCE` actually means
+0.05mm. Both fixes are needed: with the clearance off, a neck 0.01mm wide will
+not mesh at any setting.
 
 ### The bottom's seams
 
@@ -1645,9 +1647,6 @@ stations. `_side_profile` stays the only thing that changes.
 | [`lines.py`](lines.py) | DXF → four faired curves |
 | [`hull.py`](hull.py) | sections → loft → hollow → scale |
 | [`main.py`](main.py) | the spec, and `model()` for the viewer |
-| [`export.py`](export.py) | 3MF/STL/STEP out |
-| [`preview.py`](preview.py) | headless SVG/PNG renderer |
-| [`watch.py`](watch.py) | warm-process live reload |
 | [`rig.py`](rig.py) | mast, yards, sails, and the socket in the hull |
 | [`awning.py`](awning.py) | the awning frame, its canvas, and its sockets in the decks |
 | [`details.py`](details.py) | knees, benches and keelson, merged into the hull |
@@ -1655,6 +1654,7 @@ stations. `_side_profile` stays the only thing that changes.
 | [`cannon/`](cannon) | the barrel, carriage, trunnion bar, slide and its proof piece |
 | [`assembly.py`](assembly.py) | the parts put together, for looking at |
 | [`tests/`](tests) | geometry assertions |
+| [`../viewer/`](../viewer) | live reload, headless preview, and 3MF/STL/STEP out |
 | [`PRINTING.md`](PRINTING.md) | slicer settings, flotation, ballast |
 | [`vocabulary.md`](vocabulary.md) | what this boat's parts are called, and why |
 | [`SHIPWRIGHTS-GLOSSARY.md`](SHIPWRIGHTS-GLOSSARY.md) | the fuller 18th-c. glossary, for the next model |
