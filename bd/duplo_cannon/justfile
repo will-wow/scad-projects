@@ -1,0 +1,48 @@
+# Recipes for the Duplo cannon.
+
+# Show available recipes.
+default:
+    @just --list
+
+# Install/refresh the virtualenv from uv.lock.
+sync:
+    uv sync
+
+[doc("Start the OCP CAD Viewer in the browser (http://127.0.0.1:3939)")]
+viewer port="3939":
+    uv run python -m ocp_viewer --port {{ port }}
+
+[doc("Watch model files and live-reload them into the running viewer")]
+watch +files="fit_test.py":
+    PREVIEW=1 uv run python -m viewer.watch {{ files }}
+
+[doc("Export the parts to dist/ as 3MF")]
+build *args:
+    uv run python -m viewer.export {{ args }}
+
+# Render a model once, without the watcher.
+run file="fit_test.py":
+    uv run {{ file }}
+
+[doc("Render the model to SVG (and PNG if Chromium is available) in preview/")]
+preview *args:
+    uv run python -m viewer.preview {{ args }}
+
+[doc("Render the model turned over, in preview/underside/")]
+preview-underside:
+    uv run python -m viewer.preview --model fit_test:underside --out preview/underside
+
+[doc("Run the tests")]
+test *args:
+    uv run pytest {{ args }}
+
+# Format code with ruff.
+format:
+    uv run ruff format .
+    uv run ruff check --fix .
+
+# Lint and type-check.
+check:
+    uv run ruff format --check .
+    uv run ruff check .
+    uv run ty check
