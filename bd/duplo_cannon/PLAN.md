@@ -182,8 +182,7 @@ Session 1 is merged. For the sessions after it:
 
 Fits:
 
-- 1x1 socket: two notches, 9.3mm, "nice and solid". Reported as "level 2 (9.2)", but
-  9.2 has one notch; to be confirmed. Next looser: three notches, 9.4mm.
+- 1x1 socket: 9.3mm (two notches), "nice and solid". Next looser: 9.4mm.
 - Bar hole: 3.20mm. Slides easily without wobbling.
-- Printer: Bambu A1 defaults, 0.4 nozzle, 0.2 layers, 2 wall loops, no brim or supports.
+- Printer: Bambu A1 defaults, PLA, 0.4 nozzle, 0.2 layers, 2 wall loops, no brim or supports.
 - 2x2 socket: _waiting on session 2b's prints_
