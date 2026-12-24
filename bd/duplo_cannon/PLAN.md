@@ -11,7 +11,7 @@ its own section.
 | 1 | Shared viewer | `bd/viewer`, with `philly` using it | the plan is committed |
 | 2 | Test fits | `bd/duplo_cannon` set up, test pieces to print | 1 is merged |
 | 2b | 2x2 test fits | a 2x2 socket, test pieces to print | 2 is merged and its prints are measured |
-| 3 | The cannon | base, cannon, bar, assembly | 2b is merged, its prints are measured, **and** the dimensions below are redrawn for 2x2 |
+| 3 | The cannon | base, cannon, bar, assembly | 2b is merged and Will likes the mock-up |
 
 ## Running the sessions
 
@@ -31,8 +31,9 @@ Each session commits to its own branch, and does not push, open a PR or merge.
 Corrections go back to the session that did the work, not to a new one. A question that
 changes this plan comes back to the coordinator.
 
-Between 2 and 3 there is a wait for real printing. Will prints the test pieces and
-reports which fit; if none do, session 2 makes another set.
+Session 3 does not wait for the 2x2 prints. It assumes the two-notch piece, and the
+opening and tube are changed if another one fits better. If none fit, session 2 makes
+another set.
 
 ## Session 1: shared viewer
 
@@ -103,8 +104,9 @@ distances measured from the solids.
 
 ## Session 3: the cannon
 
-Build the real parts with the measured numbers from "Results". Keep the next looser
-socket as commented-out constants beside the ones in use, in case it proves too tight.
+Build the real parts with the numbers from "Results", taking the socket from `brick.py`.
+The opening and tube are set in one place, with the next looser pair commented out beside
+them in case the first proves too tight.
 
 - `base.py`, `gun.py`, `trunnion.py`, `assembly.py`. The gun gets its own copy of the
   `philly` profile, so changing one never alters the other.
@@ -117,41 +119,37 @@ supports, and the stud has room.
 
 ## Dimensions
 
-**Out of date: these are for a 1x1.** The coordinator redraws them for a 2x2 before
-session 3. The height limit of 28.8 stays; the cannon grows with the block, and still
-stands out about half a block, now 16.
-
-From a mock-up that came to 23.8 x 15.8 x 28.7mm with no overlaps. Millimetres. The
-origin is the centre of the block's underside, with the muzzle towards +x.
+From a mock-up that came to 47.8 x 31.8 x 28.6mm with no overlaps, and nothing past 45
+degrees but the socket's own bridges. Millimetres. The origin is the centre of the
+block's underside, with the muzzle towards +x.
 
 | Block | |
 | --- | --- |
-| Outside | 15.8 square, 19.2 tall, no pips |
-| Socket | 12.6 square, 5.5 deep, then a 45 degree vault |
-| Ribs | four, one mid-wall each, 1.2 wide |
-| Opening between ribs | 9.4, to be confirmed by session 2 |
-| Bottom edges | chamfered inside and out |
+| Outside | 31.8 square, 19.2 tall, no pips |
+| Socket | `brick.py`, solid from 7.5 up |
+| Opening and tube | 9.3 and 12.9, to be confirmed by session 2b's prints |
 
 | Base, above the block | |
 | --- | --- |
-| Cheeks | 2.6 thick, 10.6 apart, x from -2.2 to 6.2, tops at 27.1 |
-| Bar axis | x = 2.0, height 22.9 |
-| Bar holes | 3.15 diamond, to be confirmed by session 2 |
-| Cradle | tapered to the gun with 0.2 clearance, about 2 deep |
+| Cheeks | 3.6 thick, 14.8 apart, x from 3 to 13, tops at 26.2, upper corners cut back 2.6 |
+| Bar axis | x = 8.0, height 20.7 |
+| Bar holes | 3.20 diamond; its lower corner runs on as a 0.8 groove to the block's sides |
+| Cradle | follows the gun with 0.25 clearance, breech and cascabel included; about 5 of solid block is left under it |
 
 | Cannon | |
 | --- | --- |
-| Overall | 23.4 long, 11.7 across the base ring, muzzle face at x = 15.9 |
-| Muzzle face to end of barrel | 20.25 |
-| Bore | 4.5 diameter, 8.55 deep, ending in a point |
-| In calibres | swell 2.05, neck 1.8, breech 2.45, base ring 0.09 proud |
-| Rings | at 0.20 and 0.45 of the length, 0.09 and 0.08 calibres proud |
-| Behind the base ring | base of the breech 0.2, cascabel 0.8 wide and 0.1 long plus its dome, in calibres |
+| Overall | 40.8 long, 16.0 across the base ring, 12.7 across the muzzle, muzzle face at x = 31.9 |
+| Muzzle face to end of barrel | 36.0 |
+| Bore | 6.2 diameter, 13.6 deep, ending in a point |
+| In calibres | swell 2.05, neck 1.8, breech 2.4, base ring 0.09 proud |
+| Muzzle | lip 0.2, neck at 0.9, in calibres; a shorter one overhangs past 45 degrees |
+| Rings | at 0.24, 0.47 and 0.84 of the length, 0.09, 0.08 and 0.08 calibres proud |
+| Behind the base ring | base of the breech 0.25, cascabel 0.8 wide and 0.12 long plus its dome, in calibres |
 | Prints | muzzle down |
 
 | Bar | |
 | --- | --- |
-| Size | 3.0 square, 15.6 long, long edges relieved 0.25 |
+| Size | 3.0 square, 22.0 long, long edges relieved 0.25 |
 | Prints | flat |
 
 ## Duplo sources
@@ -185,4 +183,4 @@ Fits:
 - 1x1 socket: 9.3mm (two notches), "nice and solid". Next looser: 9.4mm.
 - Bar hole: 3.20mm. Slides easily without wobbling.
 - Printer: Bambu A1 defaults, PLA, 0.4 nozzle, 0.2 layers, 2 wall loops, no brim or supports.
-- 2x2 socket: _waiting on session 2b's prints_
+- 2x2 socket: two notches assumed, opening 9.3 and tube 12.9. _Waiting on session 2b's prints_
