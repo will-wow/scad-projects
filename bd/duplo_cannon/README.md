@@ -63,7 +63,7 @@ SOCKET = BrickSpec(opening=9.3, tube=12.9)  # two notches on the test pieces
 ```
 
 Comment out the first line, uncomment the second, and run `just build` again. Only the
-base changes. These numbers are assumed until the test pieces below have been tried.
+base changes. Two notches was the best fit of the test pieces below.
 
 ## Printing the test pieces
 
