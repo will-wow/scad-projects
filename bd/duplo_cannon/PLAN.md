@@ -183,4 +183,5 @@ Fits:
 - 1x1 socket: 9.3mm (two notches), "nice and solid". Next looser: 9.4mm.
 - Bar hole: 3.20mm. Slides easily without wobbling.
 - Printer: Bambu A1 defaults, PLA, 0.4 nozzle, 0.2 layers, 2 wall loops, no brim or supports.
-- 2x2 socket: two notches assumed, opening 9.3 and tube 12.9. _Waiting on session 2b's prints_
+- 2x2 socket: two notches, opening 9.3 and tube 12.9. Tried, and the best fit.
+- Cannon: came off as spaghetti, even with a brim. _Trying again on a cleaned plate_
