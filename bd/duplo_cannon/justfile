@@ -13,15 +13,19 @@ viewer port="3939":
     uv run python -m ocp_viewer --port {{ port }}
 
 [doc("Watch model files and live-reload them into the running viewer")]
-watch +files="fit_test.py":
+watch +files="assembly.py":
     PREVIEW=1 uv run python -m viewer.watch {{ files }}
 
-[doc("Export the parts to dist/ as 3MF")]
+[doc("Export the three parts to dist/ as 3MF")]
 build *args:
     uv run python -m viewer.export {{ args }}
 
+[doc("Export the socket test pieces to dist/ as 3MF")]
+build-fit-test:
+    uv run python -m viewer.export --model fit_test:model=fit-2x2
+
 # Render a model once, without the watcher.
-run file="fit_test.py":
+run file="assembly.py":
     uv run {{ file }}
 
 [doc("Render the model to SVG (and PNG if Chromium is available) in preview/")]
@@ -30,7 +34,7 @@ preview *args:
 
 [doc("Render the model turned over, in preview/underside/")]
 preview-underside:
-    uv run python -m viewer.preview --model fit_test:underside --out preview/underside
+    uv run python -m viewer.preview --model assembly:underside --out preview/underside
 
 [doc("Run the tests")]
 test *args:

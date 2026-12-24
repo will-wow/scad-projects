@@ -21,9 +21,11 @@ dev = [
 viewer = { path = "../viewer", editable = true }
 
 [tool.viewer]
-model = "fit_test:model"
+model = "assembly:model"
 parts = [
-    "fit_test:model=fit-2x2",
+    "base:model=base",
+    "gun:model=cannon",
+    "trunnion:model=bar",
 ]
 
 [tool.ruff]

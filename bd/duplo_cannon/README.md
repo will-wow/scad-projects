@@ -1,12 +1,17 @@
 # Duplo cannon
 
 A 3D-printable toy cannon on a 2x2 Duplo-compatible base, built with
-[build123d](https://build123d.readthedocs.io/). So far it is only the test pieces
-that settle how the base fits on four studs.
+[build123d](https://build123d.readthedocs.io/). Three parts, superglued together:
 
-- `brick.py`: the 2x2 block and its socket. The rib opening and the tube's diameter
-  are parameters.
-- `fit_test.py`: four short blocks to print and try.
+| | Module | Size as printed |
+| --- | --- | --- |
+| Base | `base.py` | 31.8 x 31.8 x 26.2mm |
+| Cannon | `gun.py` | 15.8 x 15.8 x 40.8mm |
+| Bar | `trunnion.py` | 22 x 3 x 3mm |
+
+- `assembly.py`: the three in place, 47.8 x 31.8 x 28.6mm.
+- `brick.py`: the 2x2 block and its socket.
+- `fit_test.py`: four short blocks that settle how the socket fits on four studs.
 
 ## Setup
 
@@ -14,7 +19,8 @@ Requires [uv](https://docs.astral.sh/uv/) and [just](https://just.systems/).
 
 ```sh
 just sync
-just build              # dist/*.3mf
+just build              # the three parts, to dist/*.3mf
+just build-fit-test     # the socket test pieces, to dist/
 just preview            # renders to preview/
 just preview-underside  # the same, turned over
 just test
@@ -23,9 +29,45 @@ just check
 
 For live editing, run `just viewer` in one terminal and `just watch` in another.
 
+## Printing
+
+`just build` writes `duplo-cannon-base.3mf`, `duplo-cannon-cannon.3mf` and
+`duplo-cannon-bar.3mf` to `dist/`. Print one of each, at 100% scale.
+
+- Bambu A1 defaults in PLA: 0.4 nozzle, 0.2mm layers, 2 walls, no brim, no supports.
+- They are already the right way up: the base on its underside, the cannon standing on
+  its muzzle, the bar flat.
+- The socket's roof bridges at most 9.7mm. A little sag there does no harm.
+- Clear any strings and first-layer lip, but do not sand the ribs or the tube inside
+  the socket.
+
+## Assembly
+
+1. Try it dry first. Lower the cannon straight down between the cheeks, with the
+   muzzle over the front of the block, where the cradle runs out through the edge.
+2. Slide the bar in from the side, a corner downwards. The groove in the top of the
+   block leads it to the hole. It should go through both cheeks and the cannon by hand,
+   and end flush with the cheeks. If it is tight, clear the holes; do not force it.
+3. Take it apart, put a little superglue in the holes and in the cradle, and put it
+   back together. Work quickly, and keep glue out of the socket.
+4. Let the glue cure fully, then check that nothing moves before a child has it. The
+   bar is small enough to swallow if it comes out.
+
+## If the socket is too tight
+
+The socket is set at the top of `base.py`:
+
+```python
+SOCKET = BrickSpec(opening=9.3, tube=12.9)  # two notches on the test pieces
+# SOCKET = BrickSpec(opening=9.4, tube=12.9)  # four notches
+```
+
+Comment out the first line, uncomment the second, and run `just build` again. Only the
+base changes. These numbers are assumed until the test pieces below have been tried.
+
 ## Printing the test pieces
 
-`just build` writes `dist/duplo-cannon-fit-2x2.3mf`: four separate 2x2 blocks, 10.5mm
+`just build-fit-test` writes `dist/duplo-cannon-fit-2x2.3mf`: four separate 2x2 blocks, 10.5mm
 tall. Together they cover 70 x 70mm of the bed.
 
 - Use the filament and settings you mean to use for the real cannon. The answer only
@@ -72,4 +114,4 @@ If one notch is too loose, or four is too tight, say so: that calls for another 
 not a guess.
 
 The tests check sizes, overhangs, bridges and meshes in CAD. Only a print can show
-whether a piece fits a real brick.
+whether a piece fits a real brick, how the bar slides, and how well the glue holds.
