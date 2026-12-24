@@ -1,7 +1,7 @@
 [project]
 name = "duplo-cannon"
 version = "0.1.0"
-description = "3D-printable toy cannon on a 1x1 Duplo-compatible base"
+description = "3D-printable toy cannon on a 2x2 Duplo-compatible base"
 readme = "README.md"
 requires-python = ">=3.14"
 dependencies = [
@@ -23,8 +23,7 @@ viewer = { path = "../viewer", editable = true }
 [tool.viewer]
 model = "fit_test:model"
 parts = [
-    "fit_test:sockets=fit-sockets",
-    "fit_test:bar_fit=fit-bar",
+    "fit_test:model=fit-2x2",
 ]
 
 [tool.ruff]

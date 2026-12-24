@@ -2,18 +2,37 @@
 
 from __future__ import annotations
 
-from build123d import Edge, Part, Plane, Vector, section
+from build123d import Compound, Edge, Face, Part, Plane, Vector, section
+from viewer.testing import steepest_overhang
 
-REACH = 100.0
+FAR = 100.0
+
+Triple = tuple[float, float, float]
 
 
-def gap(part: Part, centre: tuple[float, float, float], along: tuple[float, float, float]) -> float:
+def reach(part: Part, start: Triple, along: Triple) -> float:
+    """How far `start` is from the solid, looking `along` a direction."""
+    origin, way = Vector(*start), Vector(*along).normalized()
+    assert not part.is_inside(origin)
+    hits = (Edge.make_line(origin, origin + way * FAR) & part).vertices()
+    return min((Vector(*hit) - origin).dot(way) for hit in hits)
+
+
+def gap(part: Part, centre: Triple, along: Triple) -> float:
     """The width of the empty space around `centre`, measured `along` a direction."""
-    middle, way = Vector(*centre), Vector(*along).normalized()
-    assert not part.is_inside(middle)
-    line = Edge.make_line(middle - way * REACH, middle + way * REACH)
-    hits = [(Vector(*v) - middle).dot(way) for v in (line & part).vertices()]
-    return min(h for h in hits if h > 0) - max(h for h in hits if h < 0)
+    x, y, z = along
+    return reach(part, centre, along) + reach(part, centre, (-x, -y, -z))
+
+
+def bridges(part: Part) -> list[Face]:
+    """The flat undersides that are off the bed."""
+    return [f for f in part.faces() if f.normal_at().Z < -0.999 and f.center().Z > 1e-6]
+
+
+def steepest_besides_bridges(part: Part) -> float:
+    """`steepest_overhang` of every face that is not a bridge."""
+    flat = bridges(part)
+    return steepest_overhang(Compound([f for f in part.faces() if f not in flat]))
 
 
 def floating_islands(part: Part, layer: float = 0.4) -> list[float]:

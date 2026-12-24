@@ -1,11 +1,12 @@
 # Duplo cannon
 
-A 3D-printable toy cannon on a 1x1 Duplo-compatible base, built with
+A 3D-printable toy cannon on a 2x2 Duplo-compatible base, built with
 [build123d](https://build123d.readthedocs.io/). So far it is only the test pieces
-that settle two fits: the base on a stud, and the bar that holds the cannon.
+that settle how the base fits on four studs.
 
-- `brick.py`: the 1x1 block and its socket. The rib opening is a parameter.
-- `fit_test.py`: the test pieces.
+- `brick.py`: the 2x2 block and its socket. The rib opening and the tube's diameter
+  are parameters.
+- `fit_test.py`: four short blocks to print and try.
 
 ## Setup
 
@@ -24,39 +25,32 @@ For live editing, run `just viewer` in one terminal and `just watch` in another.
 
 ## Printing the test pieces
 
-`just build` writes two files:
+`just build` writes `dist/duplo-cannon-fit-2x2.3mf`: four separate 2x2 blocks, 10.5mm
+tall. Together they cover 70 x 70mm of the bed.
 
-| File | Holds |
-| --- | --- |
-| `dist/duplo-cannon-fit-sockets.3mf` | five separate 1x1 sockets |
-| `dist/duplo-cannon-fit-bar.3mf` | a block with three holes, and the bar |
-
-- Use the filament, layer height, walls and infill you mean to use for the real
-  cannon. The answer only holds for those.
-- Print them as they are laid out, at 100% scale, with supports off.
-- Leave the brim off if you can. If you need one, make it outside only: a brim
-  inside a socket gets in the way of the ribs.
-- Clear any strings and first-layer lip, but do not sand the ribs or the holes.
+- Use the filament and settings you mean to use for the real cannon. The answer only
+  holds for those.
+- Print them as they are laid out, at 100% scale, with supports and brim off.
+- The socket's roof is flat, 7.5mm up, and bridges at most 9.7mm between walls. A
+  little sag there does no harm: it is 3mm above the studs.
+- Clear any strings and first-layer lip, but do not sand the ribs or the tube.
 
 ## Which piece is which
 
-Count the notches on top.
+Count the notches along one top edge.
 
-| Notches | Socket: gap between ribs | Block: hole across its flats |
-| --- | --- | --- |
-| 1 | 9.2mm (tightest) | 3.10mm (tightest) |
-| 2 | 9.3mm | 3.15mm |
-| 3 | 9.4mm | 3.20mm (loosest) |
-| 4 | 9.5mm | |
-| 5 | 9.6mm (loosest) | |
-
-These are the sizes as drawn. Printed ones usually come out a little tighter, which
-is what the test measures.
+| Notches | Rib opening | Centre tube | |
+| --- | --- | --- | --- |
+| 1 | 9.3mm | 13.1mm | tightest |
+| 2 | 9.3mm | 12.9mm | same ribs as one notch, looser tube |
+| 3 | 9.4mm | 13.1mm | looser ribs, same tube as one notch |
+| 4 | 9.4mm | 12.9mm | loosest |
 
 ## What to try
 
-**Sockets.** Start with five notches and work down, so that a tight one does not get
-stuck. Try each on several real Duplo bricks, old and new. A good one:
+Start with four notches and work down, so that a tight one does not get stuck. Try
+each on several real Duplo bricks, old and new, pressed onto all four studs of one
+brick and across two bricks side by side. A good one:
 
 - goes on with a child's push,
 - holds when the brick is turned upside down and given a gentle shake,
@@ -65,20 +59,17 @@ stuck. Try each on several real Duplo bricks, old and new. A good one:
 
 The finished cannon is heavier than a test piece, so if two pass, prefer the tighter.
 
-**Bar.** Start with three notches and work down. Turn the bar so its edges line up
-with the diamond. It should slide right through by hand, without force or much
-rattle. It gets glued, so it does not need to grip. If two pass, prefer the tighter.
-
 ## What to report back
 
-- Socket: how many notches fits best, and how the ones either side of it felt.
-- Hole: how many notches fits best.
-- Filament: type and brand.
-- Settings: printer, nozzle, layer height, walls and infill.
-- Anything that printed badly, such as rough ribs or a sagging hole.
+- **The number of notches on the one that fits best.** Just the number, counted off
+  the piece in your hand; no need to look up its size.
+- The number of notches on any others that would do, and on any that are too tight or
+  too loose.
+- Anything that printed badly, such as a sagging roof, rough ribs or a lifted corner.
+- The filament and settings, if they were not the Bambu A1 defaults in PLA.
 
-If even one notch is too loose, or five is too tight, say so: that calls for another
-set, not a guess. The same goes for the holes.
+If one notch is too loose, or four is too tight, say so: that calls for another set,
+not a guess.
 
-The tests check sizes, overhangs and meshes in CAD. Only a print can show whether a
-piece fits a real brick.
+The tests check sizes, overhangs, bridges and meshes in CAD. Only a print can show
+whether a piece fits a real brick.
