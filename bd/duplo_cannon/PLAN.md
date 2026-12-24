@@ -184,4 +184,4 @@ Fits:
 - Bar hole: 3.20mm. Slides easily without wobbling.
 - Printer: Bambu A1 defaults, PLA, 0.4 nozzle, 0.2 layers, 2 wall loops, no brim or supports.
 - 2x2 socket: two notches, opening 9.3 and tube 12.9. Tried, and the best fit.
-- Cannon: came off as spaghetti, even with a brim. _Trying again on a cleaned plate_
+- Cannon: prints with a 10mm brim on a cleaned plate. A first try with a brim failed.
