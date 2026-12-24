@@ -1,6 +1,6 @@
 # Duplo cannon: plan
 
-A toy cannon on a 1x1 Duplo-compatible base, for a five-year-old who builds Duplo
+A toy cannon on a 2x2 Duplo-compatible base (one ordinary square brick), for a five-year-old who builds Duplo
 frigates. Three printed parts: a base, a cannon, and a bar that is glued through both.
 
 The work is three sessions, run one after another. Each reads this file and does only
@@ -10,7 +10,8 @@ its own section.
 | - | ------- | -------- | ----------- |
 | 1 | Shared viewer | `bd/viewer`, with `philly` using it | the plan is committed |
 | 2 | Test fits | `bd/duplo_cannon` set up, test pieces to print | 1 is merged |
-| 3 | The cannon | base, cannon, bar, assembly | 2 is merged **and** the test prints are measured |
+| 2b | 2x2 test fits | a 2x2 socket, test pieces to print | 2 is merged and its prints are measured |
+| 3 | The cannon | base, cannon, bar, assembly | 2b is merged, its prints are measured, **and** the dimensions below are redrawn for 2x2 |
 
 ## Running the sessions
 
@@ -83,9 +84,27 @@ rib openings, the bar holes and the overhangs.
 and tries the sockets on several real bricks. A good socket goes on with a child's push,
 holds upside down, and comes off without tools. The bar should slide through by hand.
 
+## Session 2b: 2x2 test fits
+
+The session that did 2 does this. The 1x1 pieces settled the bar hole and how closely a
+printed rib should sit to a stud. They cannot settle a 2x2, where each stud is held by
+two ribs and a centre tube instead of four ribs, and four studs grip at once.
+
+- `brick.py` becomes a 2x2 block: 31.8 square, the same walls, rib width, lead-ins and
+  chamfers, two ribs a side in line with the studs, and a centre tube. Studs are 16 apart.
+- Rib position follows the 1x1 opening: the tip is half the opening from the stud's axis.
+- The top of the socket prints without supports, and the tube is tied into it.
+- `fit_test.py`: four short 2x2 pieces, openings 9.3 and 9.4 with tubes 13.1 and 12.9
+  across, told apart by notches. The bar and its block are finished with.
+- README: the same questions as before, asked of these.
+
+Done when: the same checks as session 2 pass, with the tube and the rib-to-stud
+distances measured from the solids.
+
 ## Session 3: the cannon
 
-Build the real parts with the two measured numbers from "Results".
+Build the real parts with the measured numbers from "Results". Keep the next looser
+socket as commented-out constants beside the ones in use, in case it proves too tight.
 
 - `base.py`, `gun.py`, `trunnion.py`, `assembly.py`. The gun gets its own copy of the
   `philly` profile, so changing one never alters the other.
@@ -97,6 +116,10 @@ at most 28.8mm tall, no parts overlap, the cannon lowers in from above, nothing 
 supports, and the stud has room.
 
 ## Dimensions
+
+**Out of date: these are for a 1x1.** The coordinator redraws them for a 2x2 before
+session 3. The height limit of 28.8 stays; the cannon grows with the block, and still
+stands out about half a block, now 16.
 
 From a mock-up that came to 23.8 x 15.8 x 28.7mm with no overlaps. Millimetres. The
 origin is the centre of the block's underside, with the muzzle towards +x.
@@ -139,6 +162,8 @@ origin is the centre of the block's underside, with the muzzle towards +x.
   3.6, which is wrong on both.
 - A 1x1 has no centre tube, so the ribs do all the gripping. LEGO.scad's users have had
   to rescale its ribs for their own printers, hence session 2.
+- The centre tube of a 2x2 is 13.1 across in LEGO.scad. Between four 9.4 studs there is
+  room for 13.2.
 - Starting point for the brick:
   [build123d's Lego example](https://github.com/build123d/build123d/blob/72cecc0f/examples/lego.py).
 
@@ -157,6 +182,8 @@ Session 1 is merged. For the sessions after it:
 
 Fits:
 
-- Socket opening that fits: _waiting on session 2's prints_
-- Bar hole that fits: _waiting on session 2's prints_
-- Filament and settings used: _waiting on session 2's prints_
+- 1x1 socket: two notches, 9.3mm, "nice and solid". Reported as "level 2 (9.2)", but
+  9.2 has one notch; to be confirmed. Next looser: three notches, 9.4mm.
+- Bar hole: 3.20mm. Slides easily without wobbling.
+- Printer: Bambu A1 defaults, 0.4 nozzle, 0.2 layers, 2 wall loops, no brim or supports.
+- 2x2 socket: _waiting on session 2b's prints_
