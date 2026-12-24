@@ -118,3 +118,14 @@ not a guess.
 
 The tests check sizes, overhangs, bridges and meshes in CAD. Only a print can show
 whether a piece fits a real brick, how the bar slides, and how well the glue holds.
+
+## Where the sizes come from
+
+- Duplo studs are 9.38 to 9.40mm across, about 4.5mm tall and 16mm apart:
+  [DobloFactory](https://github.com/dmtaub/DobloFactory) (measured) and
+  [LEGO.scad](https://github.com/cfinke/LEGO.scad). Doubling Lego gives 9.6 and 3.6mm,
+  which is wrong on both.
+- The centre tube of a 2x2 is 13.1mm across in LEGO.scad. Between four studs there is
+  room for 13.2mm.
+- The bar is 3.0mm square and its holes 3.20mm. In a test print it slid easily without
+  wobbling.
