@@ -35,9 +35,11 @@ For live editing, run `just viewer` in one terminal and `just watch` in another.
 `duplo-cannon-bar.3mf` to `dist/`. Print one of each, at 100% scale.
 
 - Bambu A1 defaults in PLA: 0.4 nozzle, 0.2mm layers, 2 walls, no supports.
-- Give the cannon a 10mm brim and a freshly cleaned plate. It stands tall
-  on a small ring, and needs the grip. Trim the brim off the muzzle afterwards. The base
-  and bar should not need one.
+- Give the cannon a 10mm brim and a freshly cleaned plate. It stands tall on a small
+  ring, and needs the grip. Trim the brim off the muzzle afterwards.
+- Give the base an outer brim too, above all when printing several at once. Only its thin
+  walls touch the plate, and without a brim a batch of six failed about halfway up. Keep
+  the brim out of the socket, and trim it flush.
 - They are already the right way up: the base on its underside, the cannon standing on
   its muzzle, the bar flat.
 - The socket's roof bridges at most 9.7mm. A little sag there does no harm.
