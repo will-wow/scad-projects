@@ -19,10 +19,10 @@ from scipy import ndimage
 # Before main is imported, whose HULL reads this.
 os.environ.setdefault("PREVIEW", "1")
 
-from conftest import steepest_overhang  # noqa: E402
+from viewer.export import write_3mf  # noqa: E402
+from viewer.testing import steepest_overhang  # noqa: E402
 
 import stand as stands  # noqa: E402
-from export import write_3mf  # noqa: E402
 from hull import Scaled  # noqa: E402
 from main import HULL, STAND  # noqa: E402
 

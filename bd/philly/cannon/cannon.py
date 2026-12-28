@@ -55,7 +55,7 @@ from build123d import (
     Polyline,
     SagittaArc,
     ThreePointArc,
-    add,
+    insert,
     make_face,
     revolve,
     scale,
@@ -296,7 +296,7 @@ def cannon(spec: CannonSpec) -> Part:
 
         # The hole is in printed millimetres, so it comes after the scale.
         if spec.trunnions is not None:
-            add(_socket(spec, spec.trunnions), mode=Mode.SUBTRACT)
+            insert(_socket(spec, spec.trunnions), mode=Mode.SUBTRACT)
 
     assert gun.part is not None, "BuildPart always holds a part once revolve() has run"
     return gun.part

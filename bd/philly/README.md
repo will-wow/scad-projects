@@ -27,7 +27,7 @@ In one terminal, start the viewer:
 just viewer
 ```
 
-That runs the standalone [OCP CAD Viewer](https://github.com/bernhard-42/vscode-ocp-cad-viewer)
+That runs the standalone [OCP CAD Viewer](https://github.com/bernhard-42/ocp_viewer)
 at <http://127.0.0.1:3939> — open it in a browser. If you'd rather work inside
 VS Code, install the `bernhard-42.vscode-ocp-cad-viewer` extension and open its
 **OCP CAD Viewer** panel instead; skip `just viewer` in that case.
@@ -42,7 +42,7 @@ just watch hull.py      # or any other model file(s)
 Now every save repaints the viewer in about 0.2s.
 
 The speed comes from not restarting Python: importing build123d takes ~16s cold
-and a few seconds warm, so `watch.py` pays that once at startup and then only
+and a few seconds warm, so the watcher pays that once at startup and then only
 re-executes the model file on each change. The camera is left where you put it
 (`Camera.KEEP`), and a syntax error or a broken model prints a traceback without
 killing the watcher — fix the file, save again, and it picks up where it left off.
@@ -105,6 +105,10 @@ between fore-and-aft planks, and so does the bottom, on the outside.
 so `just preview` renders three views to `preview/` as SVG (plus PNG where a
 Chromium is available) with a small painter's-algorithm renderer. A hull can be
 watertight, correctly scaled and still the wrong shape.
+
+`just watch`, `just preview` and `just build` come from the shared
+[`viewer`](../viewer) package. What they build here is set in `[tool.viewer]` in
+`pyproject.toml`.
 
 ## Recipes
 

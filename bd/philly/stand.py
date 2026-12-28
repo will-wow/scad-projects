@@ -45,10 +45,10 @@ from build123d import (
     Rot,
     Text,
     Vector,
+    Wire,
     extrude,
     loft,
     make_face,
-    offset,
 )
 from fontTools.ttLib import TTFont
 from fontTools.varLib.instancer import instantiateVariableFont
@@ -202,6 +202,20 @@ def _font(weight: float) -> Path:
     return path
 
 
+def _fattened(letter: Face, amount: float) -> Face:
+    """The letter grown all round, its counters shrunk to match.
+
+    `offset` redraws the curves as B-splines, which leaves the outline of a small U open.
+    """
+
+    def grown(wire: Wire, by: float) -> Face:
+        return Face(Wire(wire.offset_2d(by, kind=Kind.ARC, as_bspline=False).edges()))
+
+    face = grown(letter.outer_wire(), amount)
+    counters = [grown(wire, -amount) for wire in letter.inner_wires()]
+    return face.cut(*counters).faces()[0] if counters else face
+
+
 def glyphs(line: Line, lettering: Lettering) -> list[Face]:
     """The line's letters as faces on the XY plane, spaced, centred on the origin and fattened.
 
@@ -220,8 +234,7 @@ def glyphs(line: Line, lettering: Lettering) -> list[Face]:
     )
     middle = (len(letters) - 1) / 2.0
     return [
-        Pos((i - middle) * lettering.tracking, 0.0, 0.0)
-        * offset(face, lettering.grow, kind=Kind.ARC).faces()[0]
+        Pos((i - middle) * lettering.tracking, 0.0, 0.0) * _fattened(face, lettering.grow)
         for i, face in enumerate(letters)
     ]
 

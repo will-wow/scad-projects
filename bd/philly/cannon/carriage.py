@@ -53,8 +53,8 @@ from build123d import (
     Polygon,
     Pos,
     Rot,
-    add,
     extrude,
+    insert,
 )
 from ocp_vscode import show_object
 
@@ -375,10 +375,10 @@ def carriage(spec: CarriageSpec) -> Part:
                 spec.bed_top,
                 align=(Align.CENTER, Align.CENTER, Align.MIN),
             )
-        add(tunnel, mode=Mode.SUBTRACT)
-        add(clamps)
+        insert(tunnel, mode=Mode.SUBTRACT)
+        insert(clamps)
         if trucks is not None:
-            add(trucks)
+            insert(trucks)
 
         outline = (
             (fore, spec.bed_top),
@@ -415,7 +415,7 @@ def carriage(spec: CarriageSpec) -> Part:
             )
         extrude(amount=spec.quoin_width / 2, both=True)
 
-        add(bores, mode=Mode.SUBTRACT)
+        insert(bores, mode=Mode.SUBTRACT)
 
     assert truck.part is not None
     return truck.part

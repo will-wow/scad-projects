@@ -1,0 +1,58 @@
+[project]
+name = "duplo-cannon"
+version = "0.1.0"
+description = "3D-printable toy cannon on a 2x2 Duplo-compatible base"
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = [
+    "build123d",
+    "ocp-vscode",
+    "viewer",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.1.1",
+    "ruff>=0.16.8",
+    "ty>=0.0.84",
+]
+
+[tool.uv.sources]
+viewer = { path = "../viewer", editable = true }
+
+[tool.viewer]
+model = "assembly:model"
+parts = [
+    "base:model=base",
+    "gun:model=cannon",
+    "trunnion:model=bar",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py314"
+
+[tool.ruff.lint]
+select = [
+    "E",   # pycodestyle errors
+    "W",   # pycodestyle warnings
+    "F",   # pyflakes
+    "I",   # isort
+    "UP",  # pyupgrade
+    "B",   # flake8-bugbear
+    "SIM", # flake8-simplify
+]
+ignore = [
+    "SIM117", # build123d's BuildPart/BuildSketch/BuildLine nesting is idiomatic, not incidental
+]
+
+[tool.ty.environment]
+# A table here keeps ty from adopting a project in a parent directory.
+python-version = "3.14"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+filterwarnings = [
+    # lib3mf's ctypes structures trip a 3.19 deprecation; not ours to fix.
+    "ignore:Due to '_pack_':DeprecationWarning",
+]
